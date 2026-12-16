@@ -29,10 +29,10 @@ public class Rover {
 
         // N -> O -> S -> E
         switch (this.orientacion) {
-            case NORTE: this.orientacion = OESTE;
-            case OESTE: this.orientacion = SUR;
-            case SUR: this.orientacion = ESTE;
-            case ESTE: this.orientacion = NORTE;
+            case NORTE -> this.orientacion = OESTE;
+            case OESTE -> this.orientacion = SUR;
+            case SUR -> this.orientacion = ESTE;
+            case ESTE -> this.orientacion = NORTE;
         }
 
     }
@@ -41,10 +41,10 @@ public class Rover {
 
         // N -> E -> S -> O
         switch (this.orientacion) {
-            case NORTE: this.orientacion = ESTE;
-            case ESTE: this.orientacion = SUR;
-            case SUR: this.orientacion = OESTE;
-            case OESTE: this.orientacion = NORTE;
+            case NORTE -> { this.orientacion = ESTE; }
+            case ESTE -> { this.orientacion = SUR; }
+            case SUR ->  { this.orientacion = OESTE; }
+            case OESTE -> { this.orientacion = NORTE; }
             
         }
 
@@ -58,16 +58,21 @@ public class Rover {
     }
 
     
-    public int columnaPotencial() {
+    private int columnaPotencial() {
         if (orientacion==SUR || orientacion==NORTE)
             return this.columna;
-        if (orientacion==NORTE)
+        if (orientacion==OESTE)
             return this.columna - 1;
         return this.columna + 1;
     }
 
+    public Coordenada getCoordenadaPotencial() {
+        return new Coordenada(this.filaPotencial(), this.columnaPotencial());
+
+    }
+
     
-    public int filaPotencial() {
+    private int filaPotencial() {
         if (orientacion==ESTE || orientacion==OESTE)
             return this.fila;
         if (orientacion==SUR)

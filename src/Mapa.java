@@ -23,9 +23,23 @@ public class Mapa {
 
     private boolean puedeAvanzar() {
        
+        Coordenada potencial = rover.getCoordenadaPotencial();
+        int fila = potencial.getFila();
+        int columna = potencial.getColumna();
+       
+        // fuera de rango
+        if (columna < 0 || fila < 0 || fila > terreno.length || columna > terreno.length) {
+            return false;
+        }
+
+        Terreno casilla = terreno[fila][columna];
+        if (!casilla.esTransitable())
+            return false;
+        
         return true;
     }
 
+    
     private void colocarPiezas(int piezas) {
         Random rand = new Random();
         int pieza = 1;

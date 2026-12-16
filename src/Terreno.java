@@ -19,11 +19,11 @@ public static final String BATERIA   = "\u001B[48;5;130m\u001B[1;38;5;46m";    /
 public static final String BASE      = "\u001B[48;5;236m\u001B[1;93m";         // H amarilla sobre base oscura
 
     private String simbolo;
-    private boolean esTransitable;
+    private boolean transitable;
 
-    public Terreno(String simbolo, boolean esTransitable) {
+    public Terreno(String simbolo, boolean transitable) {
         this.simbolo = simbolo;
-        this.esTransitable = esTransitable;
+        this.transitable = transitable;
     }
 
     public abstract void alPisar(Rover rover);
@@ -32,7 +32,7 @@ public static final String BASE      = "\u001B[48;5;236m\u001B[1;93m";         /
         return simbolo;
     }
 
-    public boolean isEsTransitable() {
-        return esTransitable;
+    public boolean esTransitable() {
+        return transitable;
     }
 }
