@@ -5,7 +5,7 @@ public class Rover {
     public static final char NORTE = 'N';
     public static final int MAX_BATERIA = 40;
 
-
+    private PilaPiezas piezas;
     private int columna;
     private  int bateria;
     public int getColumna() {
@@ -23,10 +23,15 @@ public class Rover {
         this.fila = fila;
         this.orientacion = ESTE;
         this.bateria = 35;
+        this.piezas = new PilaPiezas(4);
+    }
+
+    public boolean tieneBateria() {
+        return this.bateria > 0;
     }
 
     public void girarIzquierda() {
-
+        this.bateria--;
         // N -> O -> S -> E
         switch (this.orientacion) {
             case NORTE -> this.orientacion = OESTE;
@@ -38,13 +43,13 @@ public class Rover {
     }
 
         public void girarDerecha() {
-
+            this.bateria--;
         // N -> E -> S -> O
-        switch (this.orientacion) {
-            case NORTE -> { this.orientacion = ESTE; }
-            case ESTE -> { this.orientacion = SUR; }
-            case SUR ->  { this.orientacion = OESTE; }
-            case OESTE -> { this.orientacion = NORTE; }
+            switch (this.orientacion) {
+                case NORTE -> { this.orientacion = ESTE; }
+                case ESTE -> { this.orientacion = SUR; }
+                case SUR ->  { this.orientacion = OESTE; }
+                case OESTE -> { this.orientacion = NORTE; }
             
         }
 
@@ -80,6 +85,11 @@ public class Rover {
         return this.fila - 1;
     }
     public void avanzar() {
+        if (bateria - 2 <= 0) {
+            throw new RuntimeException("Bateria consumida");
+        }
+
+        this.bateria = this.bateria -2;
         if (this.orientacion == SUR) {
             this.fila++;
         }
@@ -107,9 +117,18 @@ public class Rover {
     }
     public void hacerDanio(int danio) {
 
+        this.bateria -= danio;
     }
 
     public void recoger(int numero) {
+        this.piezas.push(numero);
+    }
 
+    @Override
+    public String toString() {
+        String representacion = "";
+        representacion += "Bateria " + this.bateria + "/" + MAX_BATERIA + "\n";
+        representacion += "Piezas " + this.piezas + "\n";
+        return representacion;
     }
 }

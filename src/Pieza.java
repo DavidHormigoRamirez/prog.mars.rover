@@ -5,6 +5,7 @@ public class Pieza extends Terreno{
 
     public Pieza(int numero) {
         super(PIEZA + " " + numero + " " + RESET, true);
+        this.numero = numero;
         recogida = false;
     }
 

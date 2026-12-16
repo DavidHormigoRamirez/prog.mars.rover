@@ -18,6 +18,7 @@ public class Mapa {
     public void avanzarRover() {
         if (puedeAvanzar()) {
             rover.avanzar();
+            terreno[rover.getFila()][rover.getColumna()].alPisar(this.rover);
         }
     }
 
@@ -130,6 +131,8 @@ public class Mapa {
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
+
+        builder.append(rover);
         
         for (int i = 0; i < terreno.length; i++) {
             if (i == 0) {
@@ -156,6 +159,10 @@ public class Mapa {
 
         }
         return  builder.toString();
+    }
+
+    public boolean piezasColocadas() {
+        return true;
     }
     
 }
