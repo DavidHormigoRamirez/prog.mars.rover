@@ -1,6 +1,5 @@
-import java.util.Scanner;
-
 import exception.BateriaAgotadaException;
+import java.util.Scanner;
 
 public class App {
     public static void main(String[] args) throws Exception {
@@ -47,13 +46,16 @@ public class App {
 
 
         } while(rover.tieneBateria() && !mapa.piezasColocadas());
-
+        System.out.println();
         if (mapa.piezasColocadas()) {
+
             System.out.println("Enhorabuena, la nave ha sido reparada!\nDe vuelta a casa!");
         }
         else {
             System.out.println("Te has quedado sin bateria");
+            
         }
+        System.out.println(mapa);
         scan.close();
     }
 

@@ -36,6 +36,9 @@ public class Mapa {
     }
 
     public boolean puedeAvanzar() {
+
+        if (!this.rover.tieneBateria())
+            return false;
        
         Coordenada potencial = rover.getCoordenadaPotencial();
         int fila = potencial.getFila();
@@ -47,10 +50,7 @@ public class Mapa {
         }
 
         Terreno casilla = terreno[fila][columna];
-        if (!casilla.esTransitable())
-            return false;
-        
-        return true;
+        return casilla.esTransitable();
     }
 
     

@@ -85,11 +85,11 @@ public class Rover {
         return this.fila - 1;
     }
     public void avanzar() {
-        if (bateria - 1 <= 0) {
+        if (bateria == 0) {
             throw new RuntimeException("Bateria consumida");
         }
 
-        this.bateria = this.bateria -1;
+        this.bateria--;
         if (this.orientacion == SUR) {
             this.fila++;
         }
