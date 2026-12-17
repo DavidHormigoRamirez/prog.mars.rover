@@ -1,7 +1,7 @@
 public class Arena extends Terreno {
 
     public Arena() {
-        super(Terreno.TERRENO_NORMAL+" . "+Terreno.RESET, true);
+        super(Terreno.TERRENO_NORMAL, true);
     }
 
     @Override

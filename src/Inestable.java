@@ -12,7 +12,7 @@ public class Inestable extends Terreno {
 
 
     public Inestable() {
-        super(Terreno.INESTABLE+" O "+Terreno.RESET, true);
+        super(Terreno.INESTABLE, true);
         estaOculto = true;
     }
     
@@ -25,7 +25,7 @@ public class Inestable extends Terreno {
     @Override
     public String getSimbolo() {
         if (estaOculto) {
-            return Terreno.TERRENO_NORMAL+" . "+Terreno.RESET;
+            return Terreno.TERRENO_NORMAL;
         }
         else 
         {

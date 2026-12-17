@@ -4,7 +4,7 @@ public class Pieza extends Terreno{
     private int numero;
 
     public Pieza(int numero) {
-        super(PIEZA + " " + numero + " " + RESET, true);
+        super(COLOR_PIEZA + " " + numero + " " + RESET, true);
         this.numero = numero;
         recogida = false;
     }
@@ -14,7 +14,7 @@ public class Pieza extends Terreno{
         if (!recogida)
             return super.getSimbolo();
         else
-            return TERRENO_NORMAL + " . " + RESET;
+            return TERRENO_NORMAL;
     }
 
     @Override

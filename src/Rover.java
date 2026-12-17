@@ -85,11 +85,11 @@ public class Rover {
         return this.fila - 1;
     }
     public void avanzar() {
-        if (bateria - 2 <= 0) {
+        if (bateria - 1 <= 0) {
             throw new RuntimeException("Bateria consumida");
         }
 
-        this.bateria = this.bateria -2;
+        this.bateria = this.bateria -1;
         if (this.orientacion == SUR) {
             this.fila++;
         }
@@ -113,7 +113,7 @@ public class Rover {
             case NORTE -> {simbolo = " ^ ";}
             case SUR -> {simbolo = " v ";}
         }
-        return Terreno.ROBOT + simbolo + Terreno.RESET;
+        return Terreno.COLOR_ROBOT + simbolo + Terreno.RESET;
     }
     public void hacerDanio(int danio) {
 
@@ -122,6 +122,14 @@ public class Rover {
 
     public void recoger(int numero) {
         this.piezas.push(numero);
+    }
+
+    public int soltar() {
+        return this.piezas.pop();
+    }
+
+    public int mostrar() {
+        return this.piezas.peek();
     }
 
     @Override

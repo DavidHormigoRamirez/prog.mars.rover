@@ -1,7 +1,7 @@
 public class Roca extends Terreno {
 
     public Roca() {
-        super(Terreno.ROCA + " # " + Terreno.RESET ,false);
+        super(Terreno.ROCA,false);
     }
     @Override
     public void alPisar(Rover rover) {

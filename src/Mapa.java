@@ -67,7 +67,7 @@ public class Mapa {
 
            if (terreno[x][y] == null) {
               terreno[x][y] = new Bateria();
-              terreno[x][y].alPisar(rover);
+              //terreno[x][y].alPisar(rover);
               bateria++;
            }
 

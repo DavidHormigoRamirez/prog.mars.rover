@@ -26,6 +26,14 @@ public class PilaPiezas {
         
     }
 
+    public int peek() {
+       if (cabeza < 0) {
+            // Esta vacio
+        }
+        int pieza = piezas[cabeza];
+        return pieza;
+    }
+
     @Override
     public String toString() {
         

@@ -2,7 +2,7 @@ public class Bateria extends Terreno {
 
     private boolean recogida;
     public Bateria() {
-        super(Terreno.BATERIA+" B "+Terreno.RESET, true);
+        super(Terreno.BATERIA, true);
         recogida = false;
     }
     @Override
@@ -14,7 +14,7 @@ public class Bateria extends Terreno {
     @Override
     public String getSimbolo() {
         if (recogida) {
-            return Terreno.TERRENO_NORMAL+" . "+RESET;
+            return Terreno.TERRENO_NORMAL;
         }
         else{
             return super.getSimbolo();
