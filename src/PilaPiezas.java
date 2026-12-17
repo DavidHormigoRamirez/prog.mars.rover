@@ -1,3 +1,6 @@
+import exception.PilaIsEmptyException;
+import exception.PilaIsFullException;
+
 public class PilaPiezas {
     
     private int piezas[];
@@ -7,19 +10,19 @@ public class PilaPiezas {
         this.cabeza = -1;
     }
 
-    public void push(int pieza) {
+    public void push(int pieza) throws PilaIsFullException {
         if (this.cabeza >= piezas.length) {
-            // TODO esta lleno, excepcion
+           throw new PilaIsFullException();
         }
         cabeza++;
         piezas[cabeza] = pieza;
         
     }
 
-    public int pop() {
+    public int pop() throws PilaIsEmptyException {
 
         if (cabeza < 0) {
-            // Esta vacio
+            throw new PilaIsEmptyException();
         }
         int pieza = piezas[cabeza--];
         return pieza;
@@ -28,7 +31,7 @@ public class PilaPiezas {
 
     public int peek() {
        if (cabeza < 0) {
-            // Esta vacio
+            throw new PilaIsEmptyException();
         }
         int pieza = piezas[cabeza];
         return pieza;
@@ -41,9 +44,9 @@ public class PilaPiezas {
             return "[]";
         String representacion = "[ ";
 
-        for (int i = 0; i <= cabeza; i++) {
+        for (int i = cabeza; i >= 0; i--) {
             representacion += piezas[i];
-            if (i < cabeza) {
+            if (i >0) {
                 representacion += ", ";
             }
             else{

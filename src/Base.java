@@ -6,12 +6,12 @@ public class Base extends Terreno {
     public Base() {
         super(Terreno.BASE,true);
         this.piezaSiguiente = 1;
-        
     }
 
     @Override
-    public void alPisar(Rover rover) {
-        // Al pisar va a intentar des
+    public Terreno alPisar(Rover rover) {
+        boolean exit = false;
+        // Al pisar va a intentar desapilar
         try {
             do {
                 int pieza = rover.mostrar();
@@ -19,12 +19,20 @@ public class Base extends Terreno {
                     rover.soltar();
                     piezaSiguiente++;
                 }
-            } while (true);
+                else {
+                    exit = true;
+                }
+            } while (!exit);
+            return this;
 
         }
         catch (PilaIsEmptyException ex) {
-
+            return this;
         }
+    }
+
+    public int getPiezaSiguiente() {
+        return piezaSiguiente;
     }
     
 }

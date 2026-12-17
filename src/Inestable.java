@@ -17,9 +17,10 @@ public class Inestable extends Terreno {
     }
     
     @Override
-    public void alPisar(Rover rover) {
+    public Terreno alPisar(Rover rover) {
         rover.hacerDanio(4);
         this.estaOculto = false;
+        return this;
     }
 
     @Override

@@ -5,8 +5,8 @@ public class Arena extends Terreno {
     }
 
     @Override
-    public void alPisar(Rover rover) {
-        // DO NOTHING
+    public Terreno alPisar(Rover rover) {
+        return this;
         
     }
 

@@ -1,5 +1,7 @@
 import java.util.Scanner;
 
+import exception.BateriaAgotadaException;
+
 public class App {
     public static void main(String[] args) throws Exception {
         Scanner scan = new Scanner(System.in);
@@ -13,7 +15,12 @@ public class App {
                 int opcion = scan.nextInt();
                 switch(opcion) {
                     case 1 -> {
-                        mapa.avanzarRover();
+                        if (mapa.puedeAvanzar()) {
+                            mapa.avanzarRover();
+                        }
+                        else {
+                            System.out.println("No se puede avanzar");
+                        }
                     }
                     case 2 -> {
                         rover.girarIzquierda();
@@ -21,17 +28,32 @@ public class App {
                     case 3 -> {
                         rover.girarDerecha();
                     }
+                    case 4 -> {
+                        mapa.soltarPieza();
+                    }
                     default -> {
                         System.out.println("Opción incorrecta");
                     }
                 }
-            } catch(Exception ex) {
+            } 
+            catch(BateriaAgotadaException ex) {
+                System.out.println("Se ha quedada bateria");
+
+            }
+            catch(Exception ex) {
                 System.out.println("Opción incorrecta");
                 scan.nextLine();
             }
 
 
-        } while(rover.tieneBateria() && mapa.piezasColocadas());
+        } while(rover.tieneBateria() && !mapa.piezasColocadas());
+
+        if (mapa.piezasColocadas()) {
+            System.out.println("Enhorabuena, la nave ha sido reparada!\nDe vuelta a casa!");
+        }
+        else {
+            System.out.println("Te has quedado sin bateria");
+        }
         scan.close();
     }
 
@@ -39,6 +61,7 @@ public class App {
         System.out.println("1. Avanzar");
         System.out.println("2. Girar izquierda");
         System.out.println("3. Girar derecha");
-       System.out.print("Elige una opción: ");
+        System.out.println("4. Soltar pieza en el suelo");
+        System.out.print("Elige una opción: ");
     }
 }

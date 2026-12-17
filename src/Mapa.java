@@ -3,11 +3,14 @@ public class Mapa {
 
     private Rover rover;
     private Terreno[][] terreno;
+
     public Mapa(Rover rover,int tamanio) {
         this.terreno = new Terreno[tamanio][tamanio];
         this.rover = rover;
         
+        
         colocarBase();
+    
         colocarRocas(8);
         colocarInestable(6);
         colocarBaterias(5);
@@ -18,11 +21,21 @@ public class Mapa {
     public void avanzarRover() {
         if (puedeAvanzar()) {
             rover.avanzar();
-            terreno[rover.getFila()][rover.getColumna()].alPisar(this.rover);
+            Terreno t = terreno[rover.getFila()][rover.getColumna()].alPisar(this.rover);
+            terreno[rover.getFila()][rover.getColumna()] = t;
         }
     }
 
-    private boolean puedeAvanzar() {
+    public void soltarPieza() {
+        int columna = rover.getColumna();
+        int fila = rover.getFila();
+        if (terreno[fila][columna] instanceof Arena) {
+            int pieza = rover.soltar();
+            terreno[fila][columna] = new Pieza(pieza);
+        }
+    }
+
+    public boolean puedeAvanzar() {
        
         Coordenada potencial = rover.getCoordenadaPotencial();
         int fila = potencial.getFila();
@@ -103,6 +116,7 @@ public class Mapa {
 
     private void colocarBase() {
         terreno[0][0] = new Base();
+
     }
 
     private void colocarRocas(int piezas) {
@@ -131,8 +145,10 @@ public class Mapa {
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
+        Base base = (Base) terreno[0][0];
 
         builder.append(rover);
+        builder.append("Pieza siguiente: ").append(base.getPiezaSiguiente()).append("\n");
         
         for (int i = 0; i < terreno.length; i++) {
             if (i == 0) {
@@ -162,7 +178,7 @@ public class Mapa {
     }
 
     public boolean piezasColocadas() {
-        return true;
+        return ((Base) terreno[0][0]).getPiezaSiguiente() > 4;
     }
     
 }

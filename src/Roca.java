@@ -4,9 +4,10 @@ public class Roca extends Terreno {
         super(Terreno.ROCA,false);
     }
     @Override
-    public void alPisar(Rover rover) {
+    public Terreno alPisar(Rover rover) {
         
         rover.hacerDanio(5);
+        return this;
     }
     
     

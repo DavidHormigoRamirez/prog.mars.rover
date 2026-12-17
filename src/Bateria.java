@@ -6,9 +6,14 @@ public class Bateria extends Terreno {
         recogida = false;
     }
     @Override
-    public void alPisar(Rover rover) {
+    public Terreno alPisar(Rover rover) {
+        if (!recogida) {
         recogida = true;
         rover.sumarBateria(8);
+        // Se convierte en arena
+        return new Arena();
+        }
+        return this;
     }
 
     @Override

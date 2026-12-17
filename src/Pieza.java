@@ -18,9 +18,15 @@ public class Pieza extends Terreno{
     }
 
     @Override
-    public void alPisar(Rover rover) {
-        recogida = true;
-        rover.recoger(numero);
+    public Terreno alPisar(Rover rover) {
+        // Se convierte en Arena
+        if (!recogida) {
+            recogida = true;
+            rover.recoger(numero);
+            return new Arena();
+        }
+        return this;
+        
     }
     
     

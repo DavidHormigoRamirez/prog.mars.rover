@@ -20,7 +20,7 @@ public abstract class Terreno {
         this.transitable = transitable;
     }
 
-    public abstract void alPisar(Rover rover);
+    public abstract Terreno alPisar(Rover rover);
 
     public boolean esTransitable() {
         return transitable;
